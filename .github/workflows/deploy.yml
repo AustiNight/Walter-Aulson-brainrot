@@ -34,11 +34,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Inject API key placeholder if secret exists
-        env:
-          API_KEY: ${{ secrets.API_KEY }}
-        run: |
-          node -e "const fs=require('fs');const path=require('path');const secret=process.env.API_KEY||'';if(!secret){console.log('API_KEY secret not set; skipping injection.');process.exit(0);}const root='dist';if(!fs.existsSync(root)){console.error('dist directory not found after build.');process.exit(1);}const files=[];const walk=(dir)=>{for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,entry.name);if(entry.isDirectory())walk(full);else if(/\.(js|html|txt)$/.test(entry.name))files.push(full);}};walk(root);let count=0;for(const file of files){const content=fs.readFileSync(file,'utf8');if(content.includes('__API_KEY_PLACEHOLDER__')){fs.writeFileSync(file,content.split('__API_KEY_PLACEHOLDER__').join(secret));count++;}}console.log('Injected API key into '+count+' file(s).');"
+      # API key injection removed 2026-12-08 (audit): it published the Gemini key in the public site.
+      # The page now ships the placeholder; see the audit report for the proxy-based fix.
 
       - name: Include permanent carousel assets
         run: |
