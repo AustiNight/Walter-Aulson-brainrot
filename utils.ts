@@ -109,7 +109,7 @@ export const generatePanelImage = async (description: string): Promise<string> =
 
   return callWithRetry(async () => {
     const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash-image',
+      model: 'gemini-3.1-flash-lite-image',
       contents: {
         parts: [
           {
