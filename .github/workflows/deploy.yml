@@ -20,22 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
+      # The app now lives on Cloudflare Pages (walter.aulson.pro, behind Access).
+      # This workflow only publishes a redirect page so old links keep working.
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build
-        run: npm run build
-
-      # API key injection removed 2026-12-08 (audit): it published the Gemini key in the public site.
-      # The page now ships the placeholder; see the audit report for the proxy-based fix.
+      - name: Assemble redirect site
+        run: |
+          mkdir -p dist
+          cp redirect/index.html redirect/404.html dist/
 
       - name: Include permanent carousel assets
         run: |

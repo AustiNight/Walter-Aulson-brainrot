@@ -78,3 +78,10 @@ After pushing your code, click the **Actions** tab on your GitHub repository. En
 - **Free Usage**: This app uses the Gemini Free Tier.
 - **Privacy**: No user data is stored; all generation happens via secure API calls.
 - **Style**: The "Hyperrealism" prompt ensures a high-quality cinematic look for all hybrid creatures.
+
+## Hosting
+
+The app is deployed on Cloudflare Pages at https://walter.aulson.pro (Cloudflare Access sign-in).
+Gemini calls go through Pages Functions in `functions/api` (`/api/story`, `/api/image`); the prompts and the
+`GEMINI_API_KEY` Pages secret stay server-side. Deploy: `npm run build` then `wrangler pages deploy dist --project-name walter-brainrot`.
+The GitHub Pages site only serves a redirect page (`redirect/`) plus the carousel assets.
